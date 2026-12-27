@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Sample employee benefit page | MediLatitude</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F8F6F0,#0D1F1E);--ink:light-dark(#33443F,#C9D8D3);--head:light-dark(#12302E,#F8F6F0);--panel:light-dark(#E9EDE4,#17322F);--line:light-dark(#C3CCC0,#34524D);--deep:light-dark(#12302E,#081615);--rust:light-dark(#B4481A,#F0935F);--btn:#B4481A}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Space Grotesk',Arial,sans-serif;color:var(--head);font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);line-height:1.05}
+h2{font-size:clamp(28px,3.6vw,40px);line-height:1.1;max-width:22em}
+h3{font-size:20px;line-height:1.25}
+p{margin:0;max-width:66ch}
+a{color:var(--rust)}
+.in{max-width:1240px;margin:auto;padding-inline:max(16px,4vw)}
+.band{padding-block:clamp(48px,7vw,88px)}
+.lead{margin-top:14px}
+.note{font-size:15px}
+.sample{background:var(--btn);color:#fff;font-size:14px;line-height:1.4;padding-block:9px}
+.sample p{max-width:none}
+header .in{display:flex;flex-wrap:wrap;align-items:center;gap:10px 28px;padding-block:14px}
+.logo{font:600 24px 'Space Grotesk',Arial,sans-serif;color:var(--head)}
+.for{font-size:15px;margin-right:auto}
+nav{display:flex;flex-wrap:wrap;gap:0 22px}
+nav a{color:var(--head);text-decoration:none;font-size:15px;font-weight:500;line-height:44px}nav a:hover{text-decoration:underline}
+.btn{display:inline-block;background:var(--btn);color:#fff;border:0;border-radius:8px;padding:12px 22px;font:600 17px/1.3 Inter,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#983A12}
+:focus-visible{outline:3px solid var(--rust);outline-offset:3px}
+.hero{position:relative;background:#F3D9B8}
+.hero svg{display:block;width:100%;height:clamp(230px,34vw,440px)}
+.pitch{background:#12302E;color:#D5E3DF}
+.pitch h1{color:#F8F6F0}
+.pitch .in{display:grid;grid-template-columns:1.15fr 1fr;gap:20px 56px;padding-block:clamp(28px,4vw,48px)}
+.act{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:22px}
+.act b{color:#F8F6F0}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 48px}
+.three p{margin-top:8px}
+.stages{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:40px}
+.stage{background:var(--panel);padding:24px 24px 28px}
+.stage+.stage{border-left:2px solid var(--bg)}
+.stage:first-child{border-radius:12px 0 0 12px}.stage:last-child{border-radius:0 12px 12px 0}
+.stage.you{background:var(--btn)}.stage.you :is(h3,dt,dd,.who){color:#fff}
+.stage h3{font-size:24px;margin-bottom:4px}
+.stage dl{margin:0}
+.stage dt{font-weight:600;color:var(--head);margin-top:18px}
+.stage dd{margin:2px 0 0;font-size:16px;line-height:1.5}
+.stage dd.who{font-size:14px;margin-top:4px;color:var(--rust);font-weight:600}
+.deep{background:var(--deep);color:#D5E3DF}.deep h2,.deep h3{color:#F8F6F0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:36px 64px}
+ul{margin:16px 0 0;padding-left:20px}li{margin-top:9px}
+table{width:100%;border-collapse:collapse;margin-top:32px;font-size:16px;line-height:1.45}
+th{text-align:left;font-weight:600;color:var(--head);padding:12px 14px 12px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+td{padding:12px 14px 12px 0;vertical-align:top;border-bottom:1px solid var(--line)}
+tr.emp th,tr.emp td{background:var(--panel);font-weight:600;color:var(--head);padding-left:14px}
+.sheet{display:grid;grid-template-columns:repeat(3,1fr);gap:0 40px;margin-top:28px}
+.sheet div{border-top:1px solid #45615D;padding:16px 0 20px}
+.sheet p{font-size:16px;margin-top:4px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;padding:16px 0;font-weight:600;color:var(--head)}
+details p{padding-bottom:18px}
+form,.done{background:var(--bg);color:var(--ink);border-radius:12px;padding:clamp(20px,3vw,32px)}
+#call h3{color:var(--head)}
+fieldset{border:0;padding:0;margin:20px 0 0}
+legend,.lbl{font-weight:600;color:var(--head);padding:0;margin-bottom:8px;display:block}
+.val{border:1px dashed var(--line);border-radius:8px;padding:10px 14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:20px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts label{position:relative;border:1px solid var(--line);border-radius:8px;padding:9px 16px;min-height:44px;cursor:pointer}
+.opts input{position:absolute;opacity:0;inset:0;margin:0;width:100%;height:100%;cursor:pointer}
+.opts label:has(:checked){background:#12302E;color:#fff;border-color:#7FA39B}
+.opts label:has(:focus-visible){outline:3px solid var(--rust);outline-offset:2px}
+form .btn{margin-top:24px}
+form .note,.done p{margin-top:12px}
+[hidden]{display:none!important}
+.urgent{background:var(--panel)}.urgent .in{padding-block:22px}.urgent p{max-width:90ch}.urgent b{color:var(--head)}
+footer{padding-block:28px 48px;font-size:15px}
+footer p+p{margin-top:8px}
+@media(max-width:900px){.stages{grid-template-columns:1fr 1fr;gap:2px}.stage,.stage:first-child,.stage:last-child{border:0;border-radius:0}.sheet{grid-template-columns:1fr 1fr}.pitch .in{grid-template-columns:1fr}}
+@media(max-width:640px){.three,.two,.stages,.sheet{grid-template-columns:1fr}nav{display:none}.for{margin:0}.pair{grid-template-columns:1fr}
+.stack thead{display:none}.stack tr{display:block;padding-block:12px;border-bottom:1px solid var(--line)}.stack th,.stack td{display:block;border:0;padding:2px 0}.stack td::before{content:attr(data-l) ": ";font-weight:600}.stack tr.emp{background:var(--panel);padding-inline:14px}.stack tr.emp th,.stack tr.emp td{padding-left:0}}
+@media(max-width:520px){.ca{transform:translateX(225px)}.ind{transform:translateX(-285px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+
+<div class="sample"><div class="in"><p><b>Sample page.</b> Fernhollow Foods and the terms shown are invented. No agreement with an employer or hospital is implied, and nothing here is collected or sent.</p></div></div>
+
+<header><div class="in"><span class="logo">MediLatitude</span><span class="for">for employees of <b>Fernhollow Foods</b></span>
+<nav aria-label="Page sections"><a href="#how">How it works</a><a href="#cost">Costs</a><a href="#privacy">Privacy</a><a href="#questions">Questions</a></nav></div></header>
+
+<main>
+<div class="hero">
+<svg viewBox="0 0 1440 440" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Illustration: a home on the California coast and a hospital on the Indian shore, facing each other across one ocean">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F0C79B"/><stop offset="1" stop-color="#FBEBD2"/></linearGradient><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FB0A8"/><stop offset="1" stop-color="#2F6B66"/></linearGradient></defs>
+<rect width="1440" height="440" fill="url(#sky)"/>
+<circle cx="720" cy="262" r="86" fill="#E9803F"/>
+<path d="M0 250C120 190 230 200 330 232S480 268 560 276H0Z" fill="#D9B48C"/>
+<path d="M1440 236C1330 196 1220 214 1120 240S960 268 890 276H1440Z" fill="#DDB990"/>
+<rect y="274" width="1440" height="166" fill="url(#sea)"/>
+<g fill="#F3B98A"><rect x="650" y="284" width="140" height="5" rx="2"/><rect x="668" y="302" width="104" height="5" rx="2"/><rect x="640" y="322" width="150" height="5" rx="2"/><rect x="684" y="344" width="80" height="5" rx="2"/></g>
+<g class="ca">
+<path d="M0 262C90 236 190 246 280 282S450 350 540 440H0Z" fill="#C98F4E"/>
+<path d="M0 330C120 300 250 322 340 366S430 420 450 440H0Z" fill="#A86B32"/>
+<g><path d="M196 236h116v72H196Z" fill="#F8F0E0"/><path d="M276 236h36v72h-36Z" fill="#E2D0B4"/><path d="M182 240 254 192 326 240Z" fill="#B4481A"/><path d="M254 192 326 240H276Z" fill="#8F3611"/><rect x="212" y="254" width="26" height="24" fill="#F6C24F"/><rect x="284" y="254" width="18" height="24" fill="#F6C24F"/><rect x="246" y="264" width="22" height="44" fill="#12302E"/></g>
+<g fill="#1D4A45"><path d="M122 312C96 292 104 226 124 184 146 226 152 292 128 312Z"/><path d="M84 326C64 310 70 262 86 228 102 262 108 310 90 326Z"/><path d="M366 338C352 326 356 290 368 264 380 290 384 326 372 338Z"/></g>
+<g fill="#12302E"><path d="M124 184C146 226 152 292 128 312L125 312Z"/><path d="M86 228C102 262 108 310 90 326L88 326Z"/><path d="M368 264C380 290 384 326 372 338L370 338Z"/></g>
+</g><g class="ind">
+<path d="M1440 270C1340 262 1240 280 1140 312S960 384 900 440H1440Z" fill="#2F6A57"/>
+<path d="M1440 336C1330 322 1220 338 1130 376S1040 424 1020 440H1440Z" fill="#1D4A45"/>
+<g><rect x="1138" y="190" width="182" height="142" fill="#F8F0E0"/><rect x="1264" y="190" width="56" height="142" fill="#E2D0B4"/><rect x="1096" y="244" width="60" height="88" fill="#EADBC1"/><rect x="1128" y="180" width="202" height="12" fill="#B4481A"/><rect x="1088" y="236" width="68" height="9" fill="#B4481A"/>
+<g fill="#4F8C86"><rect x="1172" y="212" width="20" height="24"/><rect x="1204" y="212" width="20" height="24"/><rect x="1236" y="212" width="20" height="24"/><rect x="1172" y="252" width="20" height="24"/><rect x="1236" y="252" width="20" height="24"/><rect x="1276" y="212" width="30" height="24"/><rect x="1276" y="252" width="30" height="24"/><rect x="1108" y="260" width="34" height="20"/></g><rect x="1204" y="252" width="20" height="24" fill="#F6C24F"/><rect x="1196" y="292" width="38" height="40" fill="#12302E"/></g>
+<g stroke="#5E3A1E" stroke-width="7" fill="none" stroke-linecap="round"><path d="M1056 372C1052 320 1044 280 1026 240"/><path d="M1378 344C1380 290 1386 250 1396 214"/></g>
+<g fill="#2F6A57"><path d="M1026 240C1000 214 972 216 956 238 984 232 1006 236 1026 240Z"/><path d="M1026 240C1046 210 1076 208 1092 230 1066 228 1046 234 1026 240Z"/><path d="M1026 240C1014 208 1022 188 1044 180 1038 204 1034 222 1026 240Z"/><path d="M1026 240C1000 246 984 264 984 286 1002 270 1016 256 1026 240Z"/><path d="M1026 240C1050 248 1064 266 1062 288 1046 272 1034 256 1026 240Z"/></g>
+<g fill="#1D4A45"><path d="M1396 214C1370 190 1344 192 1330 212 1356 208 1378 210 1396 214Z"/><path d="M1396 214C1412 188 1430 182 1440 184V206C1424 206 1410 210 1396 214Z"/><path d="M1396 214C1384 184 1392 164 1412 156 1408 180 1404 198 1396 214Z"/><path d="M1396 214C1372 220 1358 236 1356 258 1374 244 1386 230 1396 214Z"/><path d="M1396 214C1416 220 1430 236 1430 256 1414 244 1404 230 1396 214Z"/></g>
+</g></svg></div>
+
+<section class="pitch"><div class="in">
+<div><h1>Another option for cancer care, if you ever want one</h1></div>
+<div><p>Your health plan now includes the choice of having planned cancer treatment at a partner hospital in India. You can ask us about it in confidence, and you never have to use it.</p>
+<div class="act"><a class="btn" href="#call">Ask for a call</a><span>or phone <b>(555) 010-0142</b></span></div></div>
+</div></section>
+
+<section class="band"><div class="in three">
+<div><h3>It’s your choice</h3><p>Taking part is voluntary. You can stop at any point before treatment, and saying no won’t affect your job or your other benefits.</p></div>
+<div><h3>Your US care stays open</h3><p>Your doctors and coverage at home don’t change. You can use the call just to understand your options.</p></div>
+<div><h3>We won’t tell Fernhollow you asked</h3><p>Who contacts us stays between you and us. Your employer sees group totals, and only when they are too large to point to anyone.</p></div>
+</div></section>
+
+<section class="band" id="how" style="padding-top:0"><div class="in">
+<h2>What happens, from first call to follow-up at home</h2>
+<p class="lead">Nothing moves to the next stage unless you say so.</p>
+<div class="stages" id="stages"></div>
+</div></section>
+
+<section class="deep band"><div class="in">
+<h2>What you’ll have in writing before you decide</h2>
+<p class="lead">You can take this to your own oncologist, your family or anyone else you trust.</p>
+<div class="sheet" id="sheet"></div>
+</div></section>
+
+<section class="band" id="cost"><div class="in">
+<h2>What the plan pays for</h2>
+<p class="lead">These are example terms. Each employer’s plan sets its own.</p>
+<div class="two" style="margin-top:28px">
+<div><h3>Covered when the plan approves your case</h3><ul><li>Treatment at the partner hospital, at a price agreed before you travel</li><li>Flights, visa and lodging for you and one companion</li><li>A coordinator you can reach every day while you’re away</li><li>Sending your records to your US doctor afterwards</li></ul></div>
+<div><h3>Worth knowing</h3><ul><li>You’ll see your own share of the cost in writing before you decide</li><li>The plan pays the hospital through a payments partner, so you don’t send the hospital money for approved care</li><li>Some travel support may count as taxable income. The plan will tell you if it does</li><li>Time off follows Fernhollow’s usual leave rules</li></ul></div>
+</div></div></section>
+
+<section class="band" id="privacy" style="padding-top:0"><div class="in">
+<h2>Who sees what</h2>
+<table class="stack"><thead><tr><th>Who</th><th>What they see</th><th>When</th></tr></thead><tbody id="who"></tbody></table>
+</div></section>
+
+<section class="band" style="background:var(--panel)"><div class="in two">
+<div><h2>How we’re paid</h2></div>
+<div><p>Fernhollow pays us a flat yearly fee. It is the same whether you travel, stay with your doctors here or never call.</p><p class="lead">A partner hospital may also pay us a fixed fee for other services. No one pays us per patient, and you can ask us who pays us and how much.</p></div>
+</div></section>
+
+<section class="band" id="questions"><div class="in two">
+<div><h2>Questions people ask</h2><p class="lead">If yours isn’t here, ask on the call. You don’t need to have decided anything.</p></div>
+<div>
+<details open><summary>Who is this not right for?</summary><p>Anyone who needs treatment urgently, isn’t well enough for a long flight, or would lose valuable time by travelling. The doctors reviewing your case will tell you if that applies to you. Please don’t delay care at home while you look into this.</p></details>
+<details><summary>Can my own oncologist be involved?</summary><p>Yes, if you agree. We encourage it, because they know your history and will probably look after you when you return.</p></details>
+<details><summary>What if something goes wrong while I’m there?</summary><p>The hospital treats complications under a written policy you receive before you decide. It explains who pays, how long you might need to stay and who to call. Your legal rights may differ from those in the US, and we’ll explain that too.</p></details>
+<details><summary>What about after I’m home?</summary><p>Your records go to your US doctor and we schedule follow-up visits with you. We confirm who will provide your follow-up care before you travel, not after.</p></details>
+<details><summary>Could my employer find out another way?</summary><p>If you ask for leave, you follow the usual process, which may include a medical certificate. You don’t have to tell your manager where you’re being treated.</p></details>
+<details><summary>Can my spouse or children use this?</summary><p>In this example, yes, if they are covered by the Fernhollow health plan. Parents or guardians make the request for anyone under 18.</p></details>
+</div></div></section>
+
+<section class="deep band" id="call"><div class="in two">
+<div><h2>Ask for a call</h2><p class="lead">A coordinator will explain the benefit and answer questions. Please don’t send us any health details at this point. We only need to know how to reach you.</p><p class="lead">Prefer to phone? <b>(555) 010-0142</b>, weekdays 8 am to 6 pm Pacific.</p></div>
+<div>
+<form id="f"><h3>Your details</h3>
+<div class="pair"><div><span class="lbl">Name to use</span><div class="val">Alex Sample</div></div><div><span class="lbl">Phone</span><div class="val">(555) 010-0177</div></div></div>
+<fieldset><legend>Best time to call</legend><div class="opts"><label><input type="radio" name="time" id="t1" value="in the morning" checked>Morning</label><label><input type="radio" name="time" id="t2" value="in the afternoon">Afternoon</label><label><input type="radio" name="time" id="t3" value="in the evening">Evening</label></div></fieldset>
+<fieldset><legend>If someone else answers</legend><div class="opts"><label><input type="radio" name="msg" id="m1" value="We won’t leave a message." checked>Leave no message</label><label><input type="radio" name="msg" id="m2" value="We’ll leave only a first name and number.">Name and number only</label></div></fieldset>
+<button class="btn" id="send">Ask for a call</button>
+<p class="note">Demonstration only. The name and number are fixed examples.</p></form>
+<div class="done" id="done" tabindex="-1" hidden><h3>This is what an employee would see next</h3><p id="msg"></p><p>Before the call, the plan administrator confirms only that you’re covered. The coordinator won’t ask about your health until you’ve read and agreed to how your information is used.</p><p>You can cancel at any time, and you don’t have to give a reason.</p><p class="note">Nothing was sent. This is a demonstration.</p><button class="btn" id="again" type="button" style="margin-top:20px">Back to the form</button></div>
+</div></div></section>
+
+<div class="urgent"><div class="in"><p><b>In an emergency, call 911.</b> This service isn’t for urgent care and doesn’t replace advice from your doctor.</p></div></div>
+</main>
+<footer><div class="in"><p><b>MediLatitude</b> helps members of employer health plans arrange care at partner hospitals. It is a private company and is not part of Medi-Cal, Medicare or any government program. We don’t provide medical care or medical advice. Treatment decisions are between you and your doctors.</p><p>Sample page for discussion. Fernhollow Foods is an invented employer.</p></div></footer>
+
+<script>
+{
+const $=i=>document.getElementById(i);
+const stages=[
+["Ask","",[["You contact us","By phone or this page, with no health details.","You"],["We check you’re covered","The plan administrator confirms this, nothing more.","Us and the plan administrator"]]],
+["Review","",[["You agree and share records","Written consent first, then a secure upload link. Never email or messaging apps.","You"],["Cancer doctors study your case","Specialists at the partner hospital, with a US-licensed doctor involved, and your own oncologist if you agree.","Doctors"]]],
+["Decide","you",[["You get a written plan","Treatment, risks and the all-in price, to weigh against your options at home.","Doctors and us"],["You choose","Go, stay or take more time. If you want to go, the plan reviews and approves the cost.","You"]]],
+["Treatment and home","",[["We arrange the trip","Visa, flights, lodging and a companion, with daily contact while you’re away.","Us"],["You come back to your own doctor","Records are sent home and follow-up visits are scheduled.","Us and your US doctor"]]]];
+$('stages').innerHTML=stages.map(([h,c,s])=>`<div class="stage ${c}"><h3>${h}</h3><dl>${s.map(([t,d,w])=>`<dt>${t}</dt><dd>${d}</dd><dd class="who">${w}</dd>`).join('')}</dl></div>`).join('');
+$('sheet').innerHTML=[
+["The recommended treatment","What it involves, who would treat you and why they suggest it."],
+["Your US options","The treatments available at home, so you can compare like with like."],
+["Risks","Of the treatment, of flying and of being far from home."],
+["The price","One all-in figure, what could change it and your own share."],
+["Time away","How long you’d be in India and when you could safely fly back."],
+["Afterwards","Who looks after you at home, and what happens if there’s a complication."]].map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+$('who').innerHTML=[
+["Our care coordinators","Your contact details, then the records you choose to share","From your first call; records only after written consent"],
+["The reviewing doctors","Your medical records","After written consent"],
+["Your US oncologist","The review and treatment plan","Only if you agree"],
+["The plan administrator","That you’re covered, then what it needs to approve and pay","At the first check, and if you choose treatment"],
+["The payments partner","A case reference and payment details","If you choose treatment"],
+["Fernhollow Foods","Group totals only, with no names","Only when a total can’t point to one person"]].map((r,i)=>`<tr${i==5?' class="emp"':''}><th scope="row">${r[0]}</th><td data-l="Sees">${r[1]}</td><td data-l="When">${r[2]}</td></tr>`).join('');
+$('f').addEventListener('submit',e=>{e.preventDefault();
+const v=n=>document.querySelector(`[name=${n}]:checked`).value;
+$('msg').textContent=`Thanks, Alex. A coordinator will call (555) 010-0177 ${v('time')}, within two working days. ${v('msg')}`;
+$('f').hidden=true;$('done').hidden=false;$('done').focus({preventScroll:true})});
+$('again').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false;$('f').reset();$('send').focus({preventScroll:true})});
+}
+</script>
+</body></html>
